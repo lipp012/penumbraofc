@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penumbra RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background-glow"></div>
+
+<div class="app">
+
+  <header class="hero">
+    <div>
+      <p class="subtitle">RPG Psicológico Paranormal</p>
+      <h1>PENUMBRA</h1>
+    </div>
+
+    <div class="session-box">
+      <div class="session-item">
+        <span>VIDA</span>
+        <input type="number" id="vidaAtual" value="20">
+      </div>
+      <div class="session-item">
+        <span>ESTRESSE</span>
+        <input type="number" id="stressAtual" value="0">
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <div class="column-left">
+      
+      <section class="card">
+        <h2>Informações</h2>
+        <input type="text" id="charNome" placeholder="Nome do personagem">
+        
+        <div class="grid-two">
+          <textarea id="charAparencia" placeholder="Aparência"></textarea>
+          <textarea id="charPersonalidade" placeholder="Personalidade"></textarea>
+        </div>
+        
+        <textarea id="charHistoria" placeholder="História"></textarea>
+
+        <div class="select-group">
+          <label for="charNivel">
+            Nível Paranormal <span class="master-warning">(perguntar ao mestre)</span>
+          </label>
+          <select id="charNivel">
+            <option>Ignorante</option>
+            <option>Normal</option>
+            <option>Adepto</option>
+            <option>Iluminado</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Atributos</h2>
+        <div class="attributes">
+          <div class="attribute">
+            <span>Motivo</span>
+            <input type="number" id="attrMotivo" value="0">
+          </div>
+          <div class="attribute">
+            <span>Eficiência</span>
+            <input type="number" id="attrEficiencia" value="0">
+          </div>
+          <div class="attribute">
+            <span>Talento</span>
+            <input type="number" id="attrTalento" value="0">
+          </div>
+          <div class="attribute">
+            <span>Oposição</span>
+            <input type="number" id="attrOposicao" value="0">
+          </div>
+          <div class="attribute">
+            <span>Fascínio</span>
+            <input type="number" id="attrFascinio" value="0">
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="card body-card">
+      <h2>Estado Corporal</h2>
+      
+      <div class="body-container">
+        <div class="body-part head" id="cabeca" data-max="8" data-value="8">
+          <span>CABEÇA</span>
+          <strong>8</strong>
+          <div class="mini-buttons">
+            <button onclick="changeBody('cabeca', 1)">+</button>
+            <button onclick="changeBody('cabeca', -1)">−</button>
+          </div>
+        </div>
+
+        <div class="body-part torso" id="tronco" data-max="6" data-value="6">
+          <span>TRONCO</span>
+          <strong>6</strong>
+          <div class="mini-buttons">
+            <button onclick="changeBody('tronco', 1)">+</button>
+            <button onclick="changeBody('tronco', -1)">−</button>
+          </div>
+        </div>
+
+        <div class="body-part arm left-arm" id="bracoE" data-max="4" data-value="4">
+          <span>B.ESQ</span>
+          <strong>4</strong>
+          <div class="mini-buttons">
+            <button onclick="changeBody('bracoE', 1)">+</button>
+            <button onclick="changeBody('bracoE', -1)">−</button>
+          </div>
+        </div>
+
+        <div class="body-part arm right-arm" id="bracoD" data-max="4" data-value="4">
+          <span>B.DIR</span>
+          <strong>4</strong>
+          <div class="mini-buttons">
+            <button onclick="changeBody('bracoD', 1)">+</button>
+            <button onclick="changeBody('bracoD', -1)">−</button>
+          </div>
+        </div>
+
+        <div class="body-part leg left-leg" id="pernaE" data-max="4" data-value="4">
+          <span>P.ESQ</span>
+          <strong>4</strong>
+          <div class="mini-buttons">
+            <button onclick="changeBody('pernaE', 1)">+</button>
+            <button onclick="changeBody('pernaE', -1)">−</button>
+          </div>
+        </div>
+
+        <div class="body-part leg right-leg" id="pernaD" data-max="4" data-value="4">
+          <span>P.DIR</span>
+          <strong>4</strong>
+          <div class="mini-buttons">
+            <button onclick="changeBody('pernaD', 1)">+</button>
+            <button onclick="changeBody('pernaD', -1)">−</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="card management-card">
+    <h2>Gerenciamento da Ficha</h2>
+    <div class="control-grid">
+      <button onclick="exportSheet()">Baixar Ficha (.json)</button>
+      
+      <label class="upload-btn">
+        Carregar Arquivo (.json)
+        <input type="file" id="importFile" accept=".json" onchange="importSheet(event)">
+      </label>
+      
+      <button onclick="clearSheet()" class="danger-btn">Resetar Ficha</button>
+    </div>
+    <p class="save-status" id="saveStatus">Alterações salvas automaticamente no navegador.</p>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
